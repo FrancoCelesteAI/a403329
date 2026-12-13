@@ -1,0 +1,8 @@
+B n=2 min=7 count=4 sub=3 row=[2, 1] arrangements_over_2^53=0 secs=0.1
+B n=3 min=24 count=1 sub=1 row=[2, 3, 4] arrangements_over_2^53=0 secs=0.2
+B n=4 min=82 count=1 sub=1 row=[2, 3, 4, 5] arrangements_over_2^53=0 secs=0.2
+B n=5 min=280 count=1 sub=1 row=[2, 3, 4, 5, 6] arrangements_over_2^53=0 secs=0.2
+B n=6 min=956 count=1 sub=1 row=[2, 3, 4, 5, 6, 7] arrangements_over_2^53=0 secs=0.2
+B n=7 min=3264 count=1 sub=1 row=[2, 3, 4, 5, 6, 7, 8] arrangements_over_2^53=0 secs=0.2
+B n=8 min=11144 count=1 sub=1 row=[2, 3, 4, 5, 6, 7, 8, 9] arrangements_over_2^53=0 secs=0.3
+B n=9 min=38048 count=1 sub=1 row=[2, 3, 4, 5, 6, 7, 8, 9, 10] arrangements_over_2^53=0 secs=0.4

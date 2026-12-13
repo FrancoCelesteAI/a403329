@@ -1,0 +1,12 @@
+(3) Lemma B for arbitrary rational multisets with all weights >= 1 (ties allowed), n<=12: 20000 rearrangements, violations=0
+    same with weights allowed below 1 (hypothesis b_1 >= 1 dropped): 114343 rearrangements, violations=1889
+    example: increasing ['0', '3/4'] gives 3/4 but ['3/4', '0'] gives 9/16
+(2) n=11: swap-descent from 30 random starts: best found = U_n? True ; best with s>=2 is 8.09 x U_n (s=2, b_1=1)
+(2) n=12: swap-descent from 30 random starts: best found = U_n? True ; best with s>=2 is 10.2 x U_n (s=2, b_1=1)
+(2) n=13: swap-descent from 30 random starts: best found = U_n? True ; best with s>=2 is 13 x U_n (s=2, b_1=1)
+(2) n=14: swap-descent from 30 random starts: best found = U_n? True ; best with s>=2 is 16.4 x U_n (s=2, b_1=1)
+(2) n=16: swap-descent from 15 random starts: best found = U_n? True ; best with s>=2 is 26.3 x U_n (s=2, b_1=1)
+(2) n=20: swap-descent from 6 random starts: best found = U_n? True ; best with s>=2 is 67.7 x U_n (s=2, b_1=1)
+(2) n=25: swap-descent from 2 random starts: best found = U_n? True ; best with s>=2 is 221 x U_n (s=2, b_1=1)
+(2) n=30: swap-descent from 2 random starts: best found = U_n? True ; best with s>=2 is 718 x U_n (s=2, b_1=1)
+(1) n=10 full enumeration: 39916800 arrangements, min=129904, A003480(n)=129904, EQUAL=True, #minimizers=1, min over s>=2 = 829911  (43s)

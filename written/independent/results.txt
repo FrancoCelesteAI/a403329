@@ -1,0 +1,28 @@
+Independent recount of OEIS A403329 (min permanent, n x n Hessenberg-Toeplitz, entries 1..n+1)
+All (n+1)! arrangements enumerated, no pruning. Format of arrangement: subdiagonal s = pi[n+1]; first row = pi[n], pi[n-1], ..., pi[1].
+"First" minimizer = first in lexicographic order of pi.
+
+Program A: progA.py (Python, explicit matrix, generic Ryser, exact int64, 16 processes). Run: python progA.py 8 ; python progA.py 9
+Program B: progB.js (Node, 16 worker threads, Hessenberg recurrence P_m = sum_k t_{k-1} s^(k-1) P_{m-k}). Run: node progB.js N
+
+n  | min     | #minimizers | subdiag; first row                      | program | seconds
+2  | 7       | 4           | 3; 2,1                                  | A, B    | A 1.0 / B 0.1
+3  | 24      | 1           | 1; 2,3,4                                | A, B    | 0.9 / 0.2
+4  | 82      | 1           | 1; 2,3,4,5                              | A, B    | 0.9 / 0.2
+5  | 280     | 1           | 1; 2..6                                 | A, B    | 0.9 / 0.2
+6  | 956     | 1           | 1; 2..7                                 | A, B    | 0.9 / 0.2
+7  | 3264    | 1           | 1; 2..8                                 | A, B    | 1.1 / 0.2
+8  | 11144   | 1           | 1; 2..9                                 | A, B    | 3.7 / 0.3
+9  | 38048   | 1           | 1; 2..10                                | A, B    | A 56.2 / B 0.4
+10 | 129904  | 1           | 1; 2..11                                | B only  | 1.9
+11 | 443520  | 1           | 1; 2..12                                | B only  | 26.3
+12 | 1514272 | 1           | 1; 2..13                                | B only  | 306.6
+
+A and B agree on minimum, count and first minimizer for n = 2..9.
+Examples a(2)=7, a(3)=24, a(4)=82 reproduced; builder checked against the three published matrices.
+
+Exactness notes
+A: Ryser terms stay below 2^63 for n<=9 (row sum <= 55, 55^9 = 4.6e15, 512 terms).
+B: doubles. Exact whenever the permanent <= 2^53. At n=12, 10,962,972 arrangements had permanent >= 2^53
+(computed inexactly, flagged and excluded); rounding is monotone so they are all > the minimum 1,514,272.
+For n<=11 none exceeded 2^53.
