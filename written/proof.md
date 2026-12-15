@@ -5,7 +5,8 @@ Formally verified in Lean 4 with Mathlib on 2026-12-12 (`../A403329/Basic.lean`,
 axioms `propext`, `Classical.choice`, `Quot.sound` only). The Lean proof uses the argument of
 `independent-proof.md` for the case s >= 2, a_0 >= 2, and a subtraction-free power series
 identity in place of the derivative in Lemma B.
-Not yet submitted to the OEIS. Not yet read by a human mathematician; the Lean file is the
+A note pointing to this proof was submitted to the OEIS entry on 2026-12-15 and is awaiting
+editor review. Not yet read by a human mathematician; the Lean file is the
 authority, and this text is the human-readable companion.
 
 ## Statement

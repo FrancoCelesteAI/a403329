@@ -7,13 +7,13 @@ A proof, checked by the Lean 4 proof assistant, of a conjectured recurrence for
 
 A403329 (Stefano Spezia, Dec 07 2026) is defined as: a(n) is the minimum permanent of an n x n
 Hessenberg-Toeplitz matrix using the integers 1 to n + 1. The approved entry lists a(0) to
-a(10) and cross-references A003480. A proposed edit by Fatih Sik, dated Dec 10 2026 and
-visible on the entry's history page, adds terms up to a(16) and the conjecture
+a(16), cross-references A003480, and records a conjecture by Fatih Sik, dated Dec 10 2026:
 
     a(n) = 4*a(n-1) - 2*a(n-2) for n >= 4,
 
-verified there by computation for 4 <= n <= 16. That edit was still awaiting approval when
-the history page was read on 2026-12-13.
+verified there by computation for n <= 16. When this repository was first published on
+2026-12-13, the conjecture and the terms a(11) to a(16) were in an edit still awaiting
+approval. That edit was approved on 2026-12-14.
 
 This repository proves the conjecture for every n. More precisely:
 
@@ -39,11 +39,13 @@ with permanent 82.
 - The Lean file `A403329/Basic.lean` compiles against Mathlib with no `sorry`. Every theorem
   above depends only on the three standard axioms `propext`, `Classical.choice`, `Quot.sound`;
   `Check.lean` prints the axiom list for each one.
-- The proof has not yet been read by a human mathematician, and it has not yet been submitted
-  to the OEIS. Corrections and comments are welcome through the issue tracker.
+- The proof has not yet been read by a human mathematician. A note pointing to this
+  repository was submitted to the OEIS entry on 2026-12-15 and is awaiting review by the OEIS
+  editors; it is not part of the approved entry unless they accept it. Corrections and
+  comments are welcome through the issue tracker.
 - The claim is narrow: one conjecture on one sequence. It is new as far as the OEIS record
   shows: neither the approved entry nor its history page listed a proof when read on
-  2026-12-13.
+  2026-12-13, and the approved entry still listed none on 2026-12-15.
 
 ## What you need to trust
 
@@ -58,8 +60,8 @@ OEIS entry says. That is six definitions, about 25 lines, in `A403329/Basic.lean
 - `perms n` is the set of permanents of all such matrices, using Mathlib's `Matrix.permanent`.
 - `A003480` is defined by 1, 2, 7, then 4 a(n-1) - 2 a(n-2). Subtraction on Lean's natural
   numbers stops at zero, so `A003480_rec` proves the same rule with no subtraction, and
-  `Check.lean` compares the values for n = 2, ..., 16 with the OEIS terms (the approved entry
-  up to n = 10, the proposed edit up to n = 16).
+  `Check.lean` compares the values for n = 2, ..., 16 with the terms in the approved
+  OEIS entry.
 - The theorem is `IsLeast (perms n) (A003480 n)`: the value is attained, and nothing is smaller.
 
 `Check.lean` also computes the minimum by brute force over every arrangement for n = 0, ..., 5,
